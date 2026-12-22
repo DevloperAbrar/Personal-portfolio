@@ -1,0 +1,72 @@
+export const IMG = {
+    hero: '/assets/hero-cutout.png',
+    story: '/assets/showcase-1.jpg',
+    gallery: ['/assets/showcase-2.jpg', '/assets/showcase-3.jpg', '/assets/showcase-5.jpg', '/assets/showcase-4.jpg'],
+  };
+  
+  export const T = {
+    en: {
+      nav: ['Story', 'Journey', 'Ventures', 'Gallery', 'Contact'],
+      name: 'Mo Abrar Qureshi',
+      role: 'Founder, Director and CEO of CampusSafar Technologies Pvt Ltd',
+      head: ['I build software', 'that people', 'can actually use.'],
+      cta: 'Talk to me',
+      storyT: 'It started in a college lab',
+      story: 'In my second year at MITS Gwalior, I saw schools running on paper registers and scattered tools. I started building, and that work grew into CampusSafar.',
+      journeyT: 'The road so far',
+      journey: [
+        ['2023', 'Joined MITS Gwalior', 'B.Tech in Information Technology (IoT).'],
+        ['2024', 'Started building', 'Software intern, and President of the Incube Club.'],
+        ['2025', 'Software Engineer, IETE Bhopal', 'Launched SF SmartLabs by the end of the year.'],
+        ['March 2026', 'Meritocracy Award', 'Recognised by MITS on MITS Day.'],
+        ['July 2026', 'CampusSafar Technologies Pvt Ltd', 'Incorporated, with Startup India and MP Startup recognition.'],
+        ['October 2026', 'In2Fest launched', 'A marketplace and business platform for local businesses.'],
+      ],
+      venturesT: 'What I am building',
+      ventures: [
+        ['In2Fest', 'A local marketplace where every business also runs itself on the same platform.'],
+        ['Idea2Software', 'Software for schools, colleges, coaching institutes and businesses.'],
+      ],
+      galleryT: 'Moments',
+      awardsT: 'Recognition', partnersT: 'Who I have worked with', wordsT: 'In their words', faqT: 'Questions',
+      faq: [
+        ['Who is Mo Abrar Qureshi?', 'He is the Founder, Director and CEO of CampusSafar Technologies Pvt Ltd and the creator of Idea2Software and In2Fest.'],
+        ['When was CampusSafar started?', 'Work began in 2024 as SF SmartLabs. The private limited company was incorporated in July 2026.'],
+        ['Where does he study?', 'B.Tech IT (IoT) at MITS Gwalior, class of 2027.'],
+      ],
+      contactT: 'Let’s talk', fields: ['Your name', 'Your email', 'What do you want to build?'],
+      send: 'Send message', sending: 'Sending', ok: 'Message sent. Thank you.', err: 'Could not send. Write at least 10 characters and try again.',
+    },
+    hi: {
+      nav: ['कहानी', 'सफ़र', 'वेंचर्स', 'गैलरी', 'संपर्क'],
+      name: 'मो. अबरार कुरैशी',
+      role: 'संस्थापक, निदेशक और सीईओ, CampusSafar Technologies Pvt Ltd',
+      head: ['मैं ऐसा सॉफ़्टवेयर', 'बनाता हूँ जो', 'सच में काम आए।'],
+      cta: 'बात कीजिए',
+      storyT: 'शुरुआत कॉलेज की एक लैब से हुई',
+      story: 'MITS ग्वालियर में दूसरे साल के दौरान मैंने देखा कि स्कूल काग़ज़ के रजिस्टर और बिखरे हुए टूल्स पर चल रहे हैं। मैंने बनाना शुरू किया, और वही काम आगे CampusSafar बना।',
+      journeyT: 'अब तक का सफ़र',
+      journey: [
+        ['2023', 'MITS ग्वालियर में प्रवेश', 'इन्फ़ॉर्मेशन टेक्नोलॉजी (IoT) में बी.टेक।'],
+        ['2024', 'बनाने की शुरुआत', 'सॉफ़्टवेयर इंटर्न और इनक्यूब क्लब के अध्यक्ष।'],
+        ['2025', 'सॉफ़्टवेयर इंजीनियर, IETE भोपाल', 'साल के अंत तक SF SmartLabs लॉन्च किया।'],
+        ['मार्च 2026', 'मेरिटोक्रेसी अवॉर्ड', 'MITS डे पर संस्थान से सम्मान।'],
+        ['जुलाई 2026', 'CampusSafar Technologies Pvt Ltd', 'कंपनी का पंजीकरण, स्टार्टअप इंडिया और एमपी स्टार्टअप मान्यता।'],
+        ['अक्टूबर 2026', 'In2Fest लॉन्च', 'स्थानीय कारोबारों के लिए मार्केटप्लेस और बिज़नेस प्लेटफ़ॉर्म।'],
+      ],
+      venturesT: 'मैं क्या बना रहा हूँ',
+      ventures: [
+        ['In2Fest', 'एक स्थानीय मार्केटप्लेस, जहाँ हर कारोबार उसी प्लेटफ़ॉर्म पर अपना काम भी संभालता है।'],
+        ['Idea2Software', 'स्कूल, कॉलेज, कोचिंग और कारोबारों के लिए सॉफ़्टवेयर।'],
+      ],
+      galleryT: 'यादगार पल',
+      awardsT: 'सम्मान', partnersT: 'जिनके साथ काम किया', wordsT: 'उनके शब्दों में', faqT: 'सवाल',
+      faq: [
+        ['मो. अबरार कुरैशी कौन हैं?', 'वे CampusSafar Technologies Pvt Ltd के संस्थापक, निदेशक और सीईओ हैं, और Idea2Software व In2Fest के निर्माता हैं।'],
+        ['CampusSafar कब शुरू हुआ?', '2024 में SF SmartLabs के रूप में काम शुरू हुआ। प्राइवेट लिमिटेड कंपनी जुलाई 2026 में पंजीकृत हुई।'],
+        ['वे कहाँ पढ़ते हैं?', 'MITS ग्वालियर में बी.टेक IT (IoT), बैच 2027।'],
+      ],
+      contactT: 'आइए बात करें', fields: ['आपका नाम', 'आपका ईमेल', 'आप क्या बनवाना चाहते हैं?'],
+      send: 'संदेश भेजें', sending: 'भेजा जा रहा है', ok: 'संदेश मिल गया। धन्यवाद।', err: 'संदेश नहीं गया। कम से कम 10 अक्षर लिखकर फिर कोशिश करें।',
+    },
+  };

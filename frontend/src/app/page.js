@@ -1,81 +1,31 @@
-import Shell from '@/components/Shell';
-import Hero from '@/components/Hero';
-import ScrollShowcase from '@/components/ScrollShowcase';
-import Story, { Faq } from '@/components/Story';
-import Skills from '@/components/Skills';
-import Proof from '@/components/Proof';
-import Contact, { Footer } from '@/components/Contact';
-import { getContent, imgUrl } from '@/lib/api';
-import { site, slides, faq, skills } from '@/lib/data';
-
-const abs = (p) => (p.startsWith('http') ? p : `${site.url}${p}`);
+import Site from '@/components/Site';
+import { getContent } from '@/lib/api';
+import { site } from '@/lib/data';
+import { T } from '@/lib/i18n';
+import './site.css';
 
 export default async function Home() {
   const content = await getContent();
-  const personId = `${site.url}/#person`;
-  const orgId = `${site.url}/#org`;
-  const slideImgs = slides.flatMap((s) => [{ img: s.img, alt: s.alt }, ...(s.extra || [])]);
-
+  const person = `${site.url}/#person`;
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: 'en-IN' },
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name },
+      { '@type': 'ProfilePage', url: site.url, mainEntity: { '@id': person } },
       {
-        '@type': 'ProfilePage',
-        '@id': `${site.url}/#profile`,
-        url: site.url,
-        name: site.title,
-        mainEntity: { '@id': personId },
-      },
-      {
-        '@type': 'Person',
-        '@id': personId,
-        name: site.name,
-        alternateName: ['Mo Abrar', 'Abrar Qureshi', 'Abrar'],
-        url: site.url,
-        image: { '@type': 'ImageObject', url: abs('/assets/portrait.jpg'), caption: `${site.name}, Founder and CEO of CampusSafar Technologies` },
-        jobTitle: 'Founder, Director & CEO',
-        description: site.description,
-        worksFor: { '@id': orgId },
-        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Madhav Institute of Technology and Science, Gwalior' },
-        homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Khargone', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' } },
+        '@type': 'Person', '@id': person, name: site.name, alternateName: ['Abrar Qureshi', 'Mo Abrar'],
+        url: site.url, image: `${site.url}/assets/portrait.jpg`, jobTitle: 'Founder, Director & CEO',
+        worksFor: { '@type': 'Organization', name: 'CampusSafar Technologies Private Limited', url: site.campussafar, foundingDate: '2026-07-07' },
         sameAs: [site.linkedin, site.campussafar, site.in2fest],
-        knowsAbout: skills,
       },
-      {
-        '@type': 'Organization',
-        '@id': orgId,
-        name: 'CampusSafar Technologies Pvt Ltd',
-        alternateName: ['CampusSafar', 'SF SmartLabs'],
-        url: site.campussafar,
-        founder: { '@id': personId },
-        foundingDate: '2024',
-        address: { '@type': 'PostalAddress', addressLocality: 'Khargone', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
-      ...slideImgs.map((s) => ({ '@type': 'ImageObject', contentUrl: abs(s.img), caption: s.alt, creditText: site.name })),
-      ...content.achievements
-        .filter((a) => a.image)
-        .map((a) => ({ '@type': 'ImageObject', contentUrl: abs(imgUrl(a.image)), caption: `${a.title}, ${site.name}`, creditText: site.name })),
+      { '@type': 'FAQPage', mainEntity: T.en.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
-
   return (
     <>
+      <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }} />
-      <Shell>
-        <Hero />
-        <ScrollShowcase />
-        <Story />
-        <Skills />
-        <Proof content={content} />
-        <Faq />
-        <Contact />
-        <Footer />
-      </Shell>
+      <Site content={content} />
     </>
   );
 }

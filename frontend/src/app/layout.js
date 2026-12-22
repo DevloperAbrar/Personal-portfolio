@@ -50,62 +50,17 @@ export const viewport = {
   ],
 };
 
-const themeScript = `try{var t=localStorage.getItem('theme')||'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
+const themeScript = `try{var t=localStorage.getItem('theme')||'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
 
 /* Structured data: tells Google who this site is about */
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${site.url}/#person`,
-      name: 'Mo Abrar Qureshi',
-      alternateName: ['Abrar Qureshi', 'Mo Abrar'],
-      url: site.url,
-      image: `${site.url}/assets/portrait.jpg`,
-      jobTitle: 'Founder and CEO',
-      description: site.description,
-      worksFor: [
-        {
-          '@type': 'Organization',
-          name: 'CampusSafar Technologies Private Limited',
-          alternateName: 'CampusSafar',
-          url: 'https://campussafar.com',
-        },
-        {
-          '@type': 'Organization',
-          name: 'SF SmartLabs', // TODO: check the exact official spelling
-        },
-      ],
-      sameAs: [
-        'https://campussafar.com',
-        // TODO: replace with your real profiles, delete the ones you don't have
-        'https://www.linkedin.com/in/YOUR-PROFILE',
-        'https://github.com/YOUR-USERNAME',
-        'https://www.instagram.com/YOUR-HANDLE',
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      alternateName: ['Mo Abrar Qureshi', 'Abrar Qureshi'],
-      inLanguage: 'en-IN',
-      publisher: { '@id': `${site.url}/#person` },
-    },
-  ],
-};
+
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-        />
+ 
       </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
