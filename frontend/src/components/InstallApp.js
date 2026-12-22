@@ -14,19 +14,20 @@ export default function InstallApp({ lang }) {
     if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
     try { if (Date.now() - Number(localStorage.getItem('install-later')) < WEEK) return; } catch {}
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    const save = (e) => { e.preventDefault(); setPrompt(e); };
+    const save = () => setPrompt(window.__bip || null);
     const done = () => setShow(false);
-    window.addEventListener('beforeinstallprompt', save);
+    save();
+    window.addEventListener('bip', save);
     window.addEventListener('appinstalled', done);
     const timer = setTimeout(() => setShow(true), 3000);
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('beforeinstallprompt', save);
+      window.removeEventListener('bip', save);
       window.removeEventListener('appinstalled', done);
     };
   }, []);
 
-  if (!show) return null;
+  if (!show || (!prompt && !ios)) return null;
 
   const later = () => {
     try { localStorage.setItem('install-later', String(Date.now())); } catch {}
